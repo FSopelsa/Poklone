@@ -37,5 +37,17 @@ public final class GameContent {
         );
         return new Trainer("Scout Mira", brookfin);
     }
-}
 
+    public static Trainer createSingularityOpponent() {
+        Creature singularity = new Creature(
+                "Singularity",
+                ElementType.NORMAL,
+                56,
+                List.of(
+                        new Move("Gravity Tap", ElementType.NORMAL, 7),
+                        new Move("Event Horizon", ElementType.NORMAL, 9)
+                )
+        );
+        return new Trainer("Wandering Singularity", singularity);
+    }
+}
