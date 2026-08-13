@@ -11,7 +11,7 @@ Pokemon characters, names, world-building, or assets.
 
 ## Current status
 
-- Java 21 and Maven 3.9.16 pinned for this project
+- Java 21 release target; runs with any installed JDK 21 or newer
 - Swing room UI with WASD/arrow/button movement, walls, and one encounter
 - Imported Codex pet v2 atlas renders Singularity on the map and in battle
 - Singularity uses idle, waiting, and defeated animation rows from the atlas
@@ -120,10 +120,9 @@ From the project root in PowerShell:
 ```
 
 The desktop UI is the default. `run.cmd` launches from `target\classes`, so a
-running game does not lock the packaged JAR. `mvn.cmd` sets Java only for its
-child process, leaving the machine-wide `JAVA_HOME` unchanged. Override
-`POKLONE_JAVA_HOME` only when JDK 21 is installed somewhere other than the
-default `%USERPROFILE%\.jdks` location.
+running game does not lock the packaged JAR. The scripts use `POKLONE_JAVA_HOME`
+when set, otherwise `JAVA_HOME`, otherwise Java from `PATH`. The installed JDK
+must be version 21 or newer; compilation still targets Java 21 bytecode.
 
 ## Project layout
 

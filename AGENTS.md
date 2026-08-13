@@ -21,7 +21,7 @@
 
 ## Build and verification
 
-- Use `.\mvn.cmd test` for JUnit Jupiter on the project-pinned Temurin 21. Use `.\mvn.cmd clean package` for `target/Poklone-1.0-SNAPSHOT.jar` and `.\run.cmd` for the GUI.
+- Use `.\mvn.cmd test` for JUnit Jupiter with any installed JDK 21 or newer. Use `.\mvn.cmd clean package` for `target/Poklone-1.0-SNAPSHOT.jar` and `.\run.cmd` for the GUI.
 - Run `.\run.cmd --demo` for the noninteractive end-to-end path; it must finish with `You won the practice battle!`.
 - Tests mirror packages under `src/test/java` and assert public outcomes/events, session transitions, output, and named Swing components—not private implementation.
 - `run.cmd` launches `target/classes` to avoid locking the JAR. The project-local `.m2/`, generated `target/`, `qodana.sarif.json`, `package.json`, and `node_modules/` are tooling artifacts, not application sources.

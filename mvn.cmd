@@ -1,19 +1,26 @@
 @echo off
 setlocal
 
-if not defined POKLONE_JAVA_HOME (
-    set "POKLONE_JAVA_HOME=%USERPROFILE%\.jdks\jdk-21.0.12+8"
+if defined POKLONE_JAVA_HOME (
+    if not exist "%POKLONE_JAVA_HOME%\bin\java.exe" (
+        echo POKLONE_JAVA_HOME does not contain a JDK: "%POKLONE_JAVA_HOME%". 1>&2
+        exit /b 1
+    )
+    set "JAVA_HOME=%POKLONE_JAVA_HOME%"
+    set "PATH=%POKLONE_JAVA_HOME%\bin;%PATH%"
+) else if defined JAVA_HOME (
+    if not exist "%JAVA_HOME%\bin\java.exe" (
+        echo JAVA_HOME does not contain a JDK: "%JAVA_HOME%". 1>&2
+        exit /b 1
+    )
+) else (
+    where java.exe >nul 2>nul
+    if errorlevel 1 (
+        echo Poklone requires JDK 21 or newer on JAVA_HOME or PATH. 1>&2
+        echo You can also set POKLONE_JAVA_HOME to an installed JDK. 1>&2
+        exit /b 1
+    )
 )
-
-if not exist "%POKLONE_JAVA_HOME%\bin\java.exe" (
-    echo Poklone requires Temurin JDK 21.0.12+8. 1>&2
-    echo Expected it at "%POKLONE_JAVA_HOME%". 1>&2
-    echo Set POKLONE_JAVA_HOME to another JDK 21 installation if needed. 1>&2
-    exit /b 1
-)
-
-set "JAVA_HOME=%POKLONE_JAVA_HOME%"
-set "PATH=%JAVA_HOME%\bin;%PATH%"
 
 if not defined MAVEN_USER_HOME (
     set "MAVEN_USER_HOME=%~dp0.m2"
