@@ -1,177 +1,124 @@
 # Poklone
 
 Poklone is an original creature-battling game and Java/OOP learning project.
-The current proof of concept combines a small top-down Java2D map with the
-existing turn-based battle domain. The first animated encounter is Singularity,
-a user-created Codex pet imported as a game-local sprite atlas.
+The current desktop prototype has a small practice room: move through a tile
+map, collide with walls, meet Scout Mira, battle with a two-creature party,
+then return to the room. A terminal battle adapter remains available for
+debugging and accessibility.
 
 The project is inspired by the creature-battling genre, but it does not use
-Pokémon characters, names, world-building, or assets.
+Pokemon characters, names, world-building, or assets.
 
 ## Current status
 
-The visual exploration slice is implemented and runnable:
+- Java 21 and Maven 3.9.16 pinned for this project
+- Swing room UI with WASD/arrow/button movement, walls, and one encounter
+- Quiet looping room music plus movement, collision, encounter, battle, and outcome sounds
+- Shared `Sound: on/off` control; missing audio devices degrade without stopping the game
+- Swing and terminal battles with party selection and voluntary switching
+- Forced player replacement and automatic opponent replacement after fainting
+- `GameSession` owns the player's persistent party, world position, and
+  exploration/battle transitions
+- Attack, defence, speed, elemental effectiveness, and speed-based turn order
+- Deterministic `--demo` mode for smoke testing
+- 35 passing JUnit tests across domain, application, console, and Swing layers
 
-- 15-by-10 top-down map rendered with dependency-free Java Swing/Java2D
-- keyboard movement, boundaries, tree collision, and NPC collision
-- animated Singularity encounter using the real Codex pet v2 sprite atlas
-- proximity prompt followed by an interactive graphical battle
-- health bars, battle log, keyboard and mouse move selection, victory/defeat
-- Singularity remains on the map after battle with a defeated animation
-- `R` resets the encounter for a rematch
-- original console battle retained through `--console`
-- deterministic terminal smoke demo retained through `--demo`
-- 11 passing tests covering domain rules, exploration, atlas geometry,
-  animation timing, console behavior, and headless rendering of both scenes
+## Gameplay loop
 
-## Run the visual game
+```mermaid
+flowchart TD
+    A[Explore practice room] --> B{Walk onto Mira's tile?}
+    B -- No --> A
+    B -- Yes --> C[Start party battle]
+    C --> D[Choose move or switch]
+    D --> E[Resolve ordered battle events]
+    E --> F{Active creature fainted?}
+    F -- Reserves remain --> G[Choose or auto-select replacement]
+    G --> D
+    F -- Party defeated --> H[Return to room]
+    F -- No --> D
+    H --> A
+```
 
-Requirements:
+Damage is `max(1, round(power * attack / defence * effectiveness))`. Fire,
+water, and grass form a 1.5/0.75 effectiveness triangle; normal and matching
+types are neutral. Faster creatures attack first and the player wins speed ties.
 
-- JDK 21 or newer
-- Maven 3.9 or newer
+## Architecture
+
+```mermaid
+flowchart LR
+    Main --> SwingGame --> GamePanel
+    GamePanel --> WorldPanel
+    GamePanel --> BattlePanel
+    WorldPanel --> GameSession
+    BattlePanel --> GameSession
+    GameSession --> WorldMap
+    GameSession --> Battle
+    ConsoleGame --> GameContent --> Battle
+    Battle --> Trainer --> Creature
+```
+
+- `domain` contains renderer-independent battle and map rules. `Battle` owns
+  active party slots; `TurnResult` exposes ordered `BattleEvent` values.
+- `application.GameSession` owns cross-screen state and transitions.
+  `GameContent` creates fresh built-in creatures, parties, and the practice map.
+- `ui.swing.GamePanel` switches between `WorldPanel` and `BattlePanel`.
+  Neither UI class decides battle outcomes or collision rules.
+- `ui.swing.AudioPlayer` keeps Java Sound playback behind an injectable adapter;
+  tests use silent or recording implementations instead of desktop audio hardware.
+- `ConsoleGame` is a second adapter over the same battle model.
+
+This Swing world is deliberately a mechanics prototype. It validates movement,
+collision, encounters, and screen transitions before committing to LibGDX,
+JavaFX, a map editor, or an asset pipeline.
+
+## Placeholder audio
+
+Audio files live under `src/main/resources/audio/` and ship inside the JAR.
+Current music comes from Not Jam Music Pack 2; effects come from 8-Bit Sound
+Effect Pack Vol. 001. Both are CC0. Exact authors, original filenames, links,
+and licenses are recorded in `src/main/resources/audio/LICENSES.md`.
+
+## Run and verify
 
 From the project root in PowerShell:
 
 ```powershell
-mvn.cmd clean package
-java -jar target/Poklone-1.0-SNAPSHOT.jar
+.\run.cmd
+.\run.cmd --console
+.\run.cmd --demo
+.\mvn.cmd test
+.\mvn.cmd clean package
 ```
 
-Controls:
+The desktop UI is the default. `run.cmd` launches from `target\classes`, so a
+running game does not lock the packaged JAR. `mvn.cmd` sets Java only for its
+child process, leaving the machine-wide `JAVA_HOME` unchanged. Override
+`POKLONE_JAVA_HOME` only when JDK 21 is installed somewhere other than the
+default `%USERPROFILE%\.jdks` location.
 
-| Context | Input | Action |
-| --- | --- | --- |
-| Map | `WASD` or arrow keys | Move one tile |
-| Map | `E`, `SPACE`, or `ENTER` | Challenge adjacent Singularity |
-| Map | `R` | Reset the encounter after battle |
-| Battle | `1` / `2` or mouse | Select a move |
-| Battle result | `ENTER` | Return to the map |
-
-The original console version is still available:
-
-```powershell
-java -jar target/Poklone-1.0-SNAPSHOT.jar --console
-```
-
-The non-interactive smoke demo remains useful for CI and quick checks:
-
-```powershell
-java -jar target/Poklone-1.0-SNAPSHOT.jar --demo
-```
-
-Run all tests with:
-
-```powershell
-mvn.cmd test
-```
-
-## Gameplay flow
-
-```mermaid
-flowchart TD
-    A[Explore Verdant Crossing] --> B[Approach Singularity]
-    B --> C[Press E or SPACE]
-    C --> D[Create a Battle using the existing domain model]
-    D --> E[Select Nudge or Vine Snap]
-    E --> F[Resolve player and opponent attacks]
-    F --> G{Someone fainted?}
-    G -- No --> E
-    G -- Player won --> H[Return to map with defeated Singularity]
-    G -- Player lost --> I[Return to map and retry]
-    H --> J[Press R for a rematch]
-    J --> A
-    I --> A
-```
-
-## Architecture
-
-Rendering stays outside the battle domain. Swing owns the window and drawing;
-the same `Battle`, `Creature`, `Move`, and result objects still power terminal
-and graphical play.
-
-```mermaid
-classDiagram
-    Main --> VisualGame
-    Main --> ConsoleGame
-    VisualGame --> GamePanel
-    GamePanel --> ExplorationModel
-    GamePanel --> PetSpriteSheet
-    PetSpriteSheet --> PetAnimation
-    GamePanel --> Battle
-    ConsoleGame --> Battle
-    Battle --> Trainer
-    Trainer --> Creature
-    Creature "1" o-- "1..*" Move
-    Battle --> TurnResult
-    TurnResult "1" o-- "1..2" AttackResult
-```
-
-Main responsibilities:
-
-- `domain`: rendering-independent creature and battle rules
-- `application`: starter content and the original console adapter
-- `visual.ExplorationModel`: map positions, collision, proximity, encounter state
-- `visual.PetSpriteSheet`: validates and slices any Codex pet v2 atlas
-- `visual.GamePanel`: map/battle presentation plus keyboard and mouse input
-- `visual.VisualGame`: creates the desktop window
-
-## Singularity asset import
-
-The installed pet at `C:\Users\F\.codex\pets\singularity` is never changed.
-Its WebP atlas was losslessly converted to PNG and copied under:
+## Project layout
 
 ```text
-src/main/resources/assets/pets/singularity/
-|-- pet.json
-|-- spritesheet.png
-`-- README.md
+src/main/java/se/poklone/
+|-- Main.java
+|-- application/        GameContent, GameSession, console adapter
+|-- domain/             battle, party, event, stats, and world-map rules
+`-- ui/swing/           room, battle, card transition, desktop launcher
+
+src/test/java/se/poklone/
+|-- application/        session transitions, content isolation, demo
+|-- domain/             battle/party/map contracts
+`-- ui/swing/           component-level room and battle flows
 ```
 
-The PNG conversion lets standard Java `ImageIO` load it without adding a WebP
-library. The atlas remains 1536 by 2288 pixels: 8 columns by 11 rows of
-192-by-208 cells. `PetAnimation` maps the approved idle, locomotion, waiting,
-waving, failed, working, and review rows with their original frame timings.
+See [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md) for the recommended expansion
+order and [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) for milestone decisions.
 
-Other visuals can use the same architecture:
-
-1. A single PNG/JPEG can be drawn as a static map or battle portrait.
-2. A regular grid atlas can be supported by supplying its cell size and frame
-   order to a small atlas reader.
-3. Another Codex v2 pet can reuse `PetSpriteSheet` immediately after being
-   copied into resources and loaded by resource path.
-
-See [docs/ASSET_IMPORT.md](docs/ASSET_IMPORT.md) for the asset workflow and
-[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the updated milestones.
-
-## Project structure
+## Verification snapshot
 
 ```text
-src/main/
-|-- java/se/poklone/
-|   |-- Main.java
-|   |-- application/
-|   |-- domain/
-|   `-- visual/
-|       |-- ExplorationModel.java
-|       |-- GamePanel.java
-|       |-- PetAnimation.java
-|       |-- PetSpriteSheet.java
-|       `-- VisualGame.java
-`-- resources/assets/pets/singularity/
-    |-- pet.json
-    |-- spritesheet.png
-    `-- README.md
-```
-
-## Verification
-
-The implementation is checked with:
-
-```text
-mvn.cmd clean package       -> compile, tests, executable JAR
-Tests                        -> 11 passed, 0 failed
-GamePanelTest                -> renders map.png and battle.png headlessly
-java -jar ... --demo        -> deterministic terminal victory
-java -jar ... --console     -> original interactive terminal mode
+.\mvn.cmd clean test   -> 35 passed, 0 failed on Temurin 21.0.12
+.\run.cmd --demo      -> completes with "You won the practice battle!"
 ```

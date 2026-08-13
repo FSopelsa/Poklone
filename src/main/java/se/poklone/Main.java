@@ -1,7 +1,7 @@
 package se.poklone;
 
 import se.poklone.application.ConsoleGame;
-import se.poklone.visual.VisualGame;
+import se.poklone.ui.swing.SwingGame;
 
 import java.util.Arrays;
 
@@ -16,7 +16,7 @@ public final class Main {
         } else if (Arrays.asList(args).contains("--console")) {
             ConsoleGame.createDefault().runInteractive();
         } else {
-            VisualGame.launch();
+            SwingGame.launch();
         }
     }
 }
