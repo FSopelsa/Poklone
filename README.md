@@ -122,7 +122,9 @@ From the project root in PowerShell:
 The desktop UI is the default. `run.cmd` launches from `target\classes`, so a
 running game does not lock the packaged JAR. The scripts use `POKLONE_JAVA_HOME`
 when set, otherwise `JAVA_HOME`, otherwise Java from `PATH`. The installed JDK
-must be version 21 or newer; compilation still targets Java 21 bytecode.
+must be version 21 or newer; compilation still targets Java 21 bytecode. To be clear, 
+the project does not require Maven or any IDE to run, but Maven is used for 
+dependency management and testing. Be sure to check this if problems arise on a new machine!
 
 ## Project layout
 
