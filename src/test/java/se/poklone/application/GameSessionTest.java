@@ -55,7 +55,6 @@ class GameSessionTest {
         Battle battle = session.battle();
 
         battle.takeTurn(finish);
-        battle.takeTurn(finish);
         assertEquals(BattleStatus.PLAYER_WON, battle.status());
 
         session.player().party().getFirst().takeDamage(5);

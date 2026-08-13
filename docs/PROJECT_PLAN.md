@@ -28,6 +28,8 @@ without replacing the battle or world model.
 - a one-room Swing view with keyboard/button movement and collision;
 - room -> battle -> room transition, party recovery, encounter clearing after
   victory, and entrance reset after defeat.
+- Singularity imported from a Codex pet v2 atlas and rendered on the existing
+  encounter tile plus the existing battle creature card;
 - CC0 placeholder room music and event-driven sound effects behind a Swing-only
   Java Sound adapter with mute control.
 
@@ -54,7 +56,7 @@ flowchart TD
 
 1. Give creature and move definitions stable IDs separate from mutable party state.
 2. Add level and experience rules plus explicit post-battle progression events.
-3. Add one reward after Scout Mira and show it in both adapters.
+3. Add one reward after defeating Singularity and show it in both adapters.
 4. Externalize definitions only after the in-memory identity model is tested.
 
 This comes before a larger world: copying more map rooms now would multiply
@@ -66,6 +68,6 @@ hard-coded content and make save data fragile.
 - desktop-only versus desktop and Android;
 - external content and map formats;
 - save-file schema;
-- animation, original art, richer music transitions, and asset dimensions.
+- more creature artwork, richer music transitions, and general asset catalogs.
 
 Choose these only when a playable slice creates a concrete requirement.

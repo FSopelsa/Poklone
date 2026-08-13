@@ -15,6 +15,8 @@ import java.util.random.RandomGenerator;
 
 public final class GameContent {
 
+    public static final String SINGULARITY_NAME = "Singularity";
+
     private GameContent() {
     }
 
@@ -57,28 +59,17 @@ public final class GameContent {
     }
 
     public static Trainer createOpponent() {
-        Creature brookfin = new Creature(
-                "Brookfin",
-                ElementType.WATER,
-                50,
-                new Stats(11, 12, 10),
-                List.of(
-                        new Move("Bump", ElementType.NORMAL, 7),
-                        new Move("Bubble Rush", ElementType.WATER, 10),
-                        new Move("Water Jet", ElementType.WATER, 14)
-                )
-        );
-        Creature stonebeak = new Creature(
-                "Stonebeak",
+        Creature singularity = new Creature(
+                SINGULARITY_NAME,
                 ElementType.NORMAL,
-                42,
-                new Stats(12, 10, 11),
+                50,
+                new Stats(11, 10, 9),
                 List.of(
-                        new Move("Peck", ElementType.NORMAL, 8),
-                        new Move("Wing Rush", ElementType.NORMAL, 12)
+                        new Move("Gravity Tap", ElementType.NORMAL, 7),
+                        new Move("Event Horizon", ElementType.NORMAL, 10)
                 )
         );
-        return new Trainer("Scout Mira", List.of(brookfin, stonebeak));
+        return new Trainer("Wandering Singularity", singularity);
     }
 
     public static WorldMap createPracticeRoom() {

@@ -2,9 +2,9 @@
 
 Poklone is an original creature-battling game and Java/OOP learning project.
 The current desktop prototype has a small practice room: move through a tile
-map, collide with walls, meet Scout Mira, battle with a two-creature party,
-then return to the room. A terminal battle adapter remains available for
-debugging and accessibility.
+map, collide with walls, find the animated Singularity encounter, battle it
+with a two-creature party, then return to the room. A terminal battle adapter
+remains available for debugging and accessibility.
 
 The project is inspired by the creature-battling genre, but it does not use
 Pokemon characters, names, world-building, or assets.
@@ -13,6 +13,8 @@ Pokemon characters, names, world-building, or assets.
 
 - Java 21 and Maven 3.9.16 pinned for this project
 - Swing room UI with WASD/arrow/button movement, walls, and one encounter
+- Imported Codex pet v2 atlas renders Singularity on the map and in battle
+- Singularity uses idle, waiting, and defeated animation rows from the atlas
 - Quiet looping room music plus movement, collision, encounter, battle, and outcome sounds
 - Shared `Sound: on/off` control; missing audio devices degrade without stopping the game
 - Swing and terminal battles with party selection and voluntary switching
@@ -21,13 +23,13 @@ Pokemon characters, names, world-building, or assets.
   exploration/battle transitions
 - Attack, defence, speed, elemental effectiveness, and speed-based turn order
 - Deterministic `--demo` mode for smoke testing
-- 35 passing JUnit tests across domain, application, console, and Swing layers
+- 40 passing JUnit tests across domain, application, console, assets, and Swing layers
 
 ## Gameplay loop
 
 ```mermaid
 flowchart TD
-    A[Explore practice room] --> B{Walk onto Mira's tile?}
+    A[Explore practice room] --> B{Walk onto Singularity's tile?}
     B -- No --> A
     B -- Yes --> C[Start party battle]
     C --> D[Choose move or switch]
@@ -67,6 +69,8 @@ flowchart LR
   Neither UI class decides battle outcomes or collision rules.
 - `ui.swing.AudioPlayer` keeps Java Sound playback behind an injectable adapter;
   tests use silent or recording implementations instead of desktop audio hardware.
+- `ui.swing.PetSpriteSheet` validates and slices the imported 1536x2288 Codex
+  pet atlas; `WorldPanel` and `BattlePanel` only select animation state and draw it.
 - `ConsoleGame` is a second adapter over the same battle model.
 
 This Swing world is deliberately a mechanics prototype. It validates movement,
@@ -79,6 +83,19 @@ Audio files live under `src/main/resources/audio/` and ship inside the JAR.
 Current music comes from Not Jam Music Pack 2; effects come from 8-Bit Sound
 Effect Pack Vol. 001. Both are CC0. Exact authors, original filenames, links,
 and licenses are recorded in `src/main/resources/audio/LICENSES.md`.
+
+## Singularity artwork
+
+The installed pet under `C:\Users\F\.codex\pets\singularity` is not modified
+or read at runtime. A game-local copy lives under
+`src/main/resources/assets/pets/singularity/`, so packaged builds are
+self-contained. The source WebP was losslessly converted to PNG because Java
+21's built-in `ImageIO` does not include a WebP decoder.
+
+The reusable loader expects a Codex pet v2 atlas: 8 columns by 11 rows,
+192-by-208 pixel cells, and a total size of 1536 by 2288 pixels. See
+[`docs/ASSET_IMPORT.md`](docs/ASSET_IMPORT.md) for adding other pets or static
+PNG/JPEG artwork.
 
 ## Run and verify
 
@@ -107,6 +124,10 @@ src/main/java/se/poklone/
 |-- domain/             battle, party, event, stats, and world-map rules
 `-- ui/swing/           room, battle, card transition, desktop launcher
 
+src/main/resources/
+|-- assets/pets/        imported creature artwork and metadata
+`-- audio/              CC0 music and sound effects
+
 src/test/java/se/poklone/
 |-- application/        session transitions, content isolation, demo
 |-- domain/             battle/party/map contracts
@@ -119,6 +140,6 @@ order and [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) for milestone decisions
 ## Verification snapshot
 
 ```text
-.\mvn.cmd clean test   -> 35 passed, 0 failed on Temurin 21.0.12
+Tests                 -> 40 passed, 0 failed against the Java 21 release target
 .\run.cmd --demo      -> completes with "You won the practice battle!"
 ```

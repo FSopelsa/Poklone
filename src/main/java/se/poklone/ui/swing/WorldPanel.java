@@ -16,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
+import javax.swing.Timer;
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -38,14 +39,16 @@ final class WorldPanel extends JPanel {
     private static final Color TEXT = new Color(238, 242, 247);
     private static final Color MUTED_TEXT = new Color(171, 184, 201);
     private static final Color ACCENT = new Color(71, 207, 173);
-    private static final Color ENCOUNTER = new Color(245, 181, 62);
 
     private final GameSession session;
     private final Runnable battleStartedAction;
     private final AudioPlayer audio;
     private final WorldCanvas canvas = new WorldCanvas();
+    private final PetSpriteSheet singularitySprites = PetSpriteSheet.loadSingularity();
+    private final Timer animationTimer = new Timer(50, event -> canvas.repaint());
     private final JLabel statusLabel = new JLabel("", SwingConstants.CENTER);
     private final JButton soundButton = new JButton();
+    private final long animationEpoch = System.currentTimeMillis();
 
     WorldPanel(GameSession session, Runnable battleStartedAction) {
         this(session, battleStartedAction, AudioPlayer.silent());
@@ -69,6 +72,18 @@ final class WorldPanel extends JPanel {
         add(createControls(), BorderLayout.SOUTH);
         installMovementBindings();
         refresh();
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        animationTimer.start();
+    }
+
+    @Override
+    public void removeNotify() {
+        animationTimer.stop();
+        super.removeNotify();
     }
 
     private JComponent createHeader() {
@@ -235,6 +250,7 @@ final class WorldPanel extends JPanel {
                     drawTile(drawing, world, new Position(x, y), startX, startY, tileSize);
                 }
             }
+            drawEncounter(drawing, world, startX, startY, tileSize);
             drawPlayer(drawing, startX, startY, tileSize);
         }
 
@@ -257,17 +273,50 @@ final class WorldPanel extends JPanel {
             drawing.setColor(tile == WorldTile.WALL ? WALL_EDGE : new Color(255, 255, 255, 18));
             drawing.drawRect(x, y, tileSize, tileSize);
 
-            if (tile == WorldTile.ENCOUNTER && !session.encounterCleared()) {
-                int inset = Math.max(5, tileSize / 5);
-                drawing.setColor(ENCOUNTER);
-                drawing.fillOval(x + inset, y + inset, tileSize - inset * 2, tileSize - inset * 2);
-                drawing.setColor(BACKGROUND);
-                drawing.setFont(getFont().deriveFont(Font.BOLD, Math.max(12f, tileSize * 0.32f)));
-                String marker = "M";
-                int markerX = x + (tileSize - drawing.getFontMetrics().stringWidth(marker)) / 2;
-                int markerY = y + (tileSize + drawing.getFontMetrics().getAscent()) / 2 - 3;
-                drawing.drawString(marker, markerX, markerY);
+        }
+
+        private void drawEncounter(
+                Graphics2D drawing,
+                WorldMap world,
+                int startX,
+                int startY,
+                int tileSize
+        ) {
+            for (int y = 0; y < world.height(); y++) {
+                for (int x = 0; x < world.width(); x++) {
+                    Position position = new Position(x, y);
+                    if (world.tileAt(position) != WorldTile.ENCOUNTER) {
+                        continue;
+                    }
+
+                    int spriteWidth = Math.round(tileSize * 1.45f);
+                    int spriteHeight = Math.round(spriteWidth * 1.08f);
+                    int spriteX = startX + x * tileSize + (tileSize - spriteWidth) / 2;
+                    int spriteY = startY + (y + 1) * tileSize - spriteHeight;
+                    PetAnimation animation = encounterAnimation(position);
+
+                    singularitySprites.drawContained(
+                            drawing,
+                            animation,
+                            System.currentTimeMillis() - animationEpoch,
+                            spriteX,
+                            spriteY,
+                            spriteWidth,
+                            spriteHeight
+                    );
+                }
             }
+        }
+
+        private PetAnimation encounterAnimation(Position encounterPosition) {
+            if (session.encounterCleared()) {
+                return PetAnimation.FAILED;
+            }
+
+            Position player = session.playerPosition();
+            int distance = Math.abs(player.x() - encounterPosition.x())
+                    + Math.abs(player.y() - encounterPosition.y());
+            return distance == 1 ? PetAnimation.WAITING : PetAnimation.IDLE;
         }
 
         private void drawPlayer(Graphics2D drawing, int startX, int startY, int tileSize) {

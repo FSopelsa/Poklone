@@ -25,7 +25,7 @@ public final class GameSession {
     private GamePhase phase = GamePhase.EXPLORING;
     private Battle battle;
     private boolean encounterCleared;
-    private String worldMessage = "Find Scout Mira in the practice room.";
+    private String worldMessage = "Find Singularity in the practice room.";
 
     public GameSession(
             Trainer player,
@@ -98,13 +98,13 @@ public final class GameSession {
         if (world.tileAt(target) == WorldTile.ENCOUNTER && !encounterCleared) {
             battle = GameContent.createBattle(player, random);
             phase = GamePhase.BATTLING;
-            worldMessage = "Scout Mira challenges your party!";
+            worldMessage = "Singularity bends the room around your party!";
             return new WorldMoveResult(playerPosition, true, true, worldMessage);
         }
 
         worldMessage = encounterCleared
                 ? "Practice complete. Explore the room."
-                : "Keep searching for Scout Mira.";
+                : "Keep searching for Singularity.";
         return new WorldMoveResult(playerPosition, true, false, worldMessage);
     }
 
@@ -117,7 +117,7 @@ public final class GameSession {
         boolean playerWon = activeBattle.status() == BattleStatus.PLAYER_WON;
         if (playerWon) {
             encounterCleared = true;
-            worldMessage = "Scout Mira defeated. Your party was restored.";
+            worldMessage = "Singularity defeated. Your party was restored.";
         } else {
             playerPosition = startPosition;
             worldMessage = "Your party recovered at the room entrance.";

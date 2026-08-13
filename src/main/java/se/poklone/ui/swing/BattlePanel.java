@@ -23,6 +23,7 @@ import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
+import javax.swing.Timer;
 import javax.swing.plaf.basic.BasicButtonUI;
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
@@ -505,6 +506,7 @@ public final class BattlePanel extends JPanel {
             roleLabel.setAlignmentX(CENTER_ALIGNMENT);
 
             avatar.setAlignmentX(CENTER_ALIGNMENT);
+            avatar.setName(role.equals("OPPONENT") ? "opponent-avatar" : "player-avatar");
 
             nameLabel.setForeground(TEXT);
             nameLabel.setFont(nameLabel.getFont().deriveFont(Font.BOLD, 22f));
@@ -581,8 +583,15 @@ public final class BattlePanel extends JPanel {
 
     private static final class CreatureAvatar extends JComponent {
 
+        private static final PetSpriteSheet SINGULARITY_SPRITES =
+                PetSpriteSheet.loadSingularity();
+
         private String initial = "?";
         private Color color = SURFACE_LIGHT;
+        private boolean singularity;
+        private boolean fainted;
+        private long animationEpoch = System.currentTimeMillis();
+        private final Timer animationTimer = new Timer(50, event -> repaint());
 
         private CreatureAvatar() {
             setPreferredSize(new Dimension(150, 150));
@@ -591,9 +600,27 @@ public final class BattlePanel extends JPanel {
         }
 
         private void showCreature(Creature creature) {
+            boolean wasSingularity = singularity;
             initial = creature.name().substring(0, 1).toUpperCase();
             color = typeColor(creature.type());
+            singularity = creature.name().equals(GameContent.SINGULARITY_NAME);
+            fainted = creature.isFainted();
+            if (singularity != wasSingularity) {
+                animationEpoch = System.currentTimeMillis();
+            }
             repaint();
+        }
+
+        @Override
+        public void addNotify() {
+            super.addNotify();
+            animationTimer.start();
+        }
+
+        @Override
+        public void removeNotify() {
+            animationTimer.stop();
+            super.removeNotify();
         }
 
         @Override
@@ -606,6 +633,19 @@ public final class BattlePanel extends JPanel {
                         RenderingHints.KEY_ANTIALIASING,
                         RenderingHints.VALUE_ANTIALIAS_ON
                 );
+
+                if (singularity) {
+                    SINGULARITY_SPRITES.drawContained(
+                            canvas,
+                            fainted ? PetAnimation.FAILED : PetAnimation.IDLE,
+                            System.currentTimeMillis() - animationEpoch,
+                            0,
+                            0,
+                            getWidth(),
+                            getHeight()
+                    );
+                    return;
+                }
 
                 int diameter = Math.min(getWidth(), getHeight()) - 20;
                 int x = (getWidth() - diameter) / 2;

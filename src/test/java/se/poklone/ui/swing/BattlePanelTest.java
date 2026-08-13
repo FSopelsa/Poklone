@@ -15,8 +15,12 @@ import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -76,6 +80,38 @@ class BattlePanelTest {
         assertEquals(19, battle.playerActiveCreature().currentHealth());
         assertTrue(log.getText().contains("You switched from Sprig to Cinder."));
         assertEquals(List.of(SoundEffect.SWITCH), audio.effects());
+    }
+
+    @Test
+    void singularityOpponentRendersItsImportedArtwork() throws Exception {
+        AtomicReference<BattlePanel> panelReference = new AtomicReference<>();
+
+        SwingUtilities.invokeAndWait(() -> panelReference.set(new BattlePanel(
+                () -> se.poklone.application.GameContent.createBattle(new Random(7))
+        )));
+
+        JComponent avatar = namedComponent(
+                panelReference.get(),
+                "opponent-avatar",
+                JComponent.class
+        );
+        avatar.setSize(150, 150);
+        BufferedImage image = new BufferedImage(150, 150, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D graphics = image.createGraphics();
+        avatar.paint(graphics);
+        graphics.dispose();
+
+        Set<Integer> colors = new HashSet<>();
+        for (int y = 0; y < image.getHeight(); y += 3) {
+            for (int x = 0; x < image.getWidth(); x += 3) {
+                int color = image.getRGB(x, y);
+                if ((color >>> 24) != 0) {
+                    colors.add(color);
+                }
+            }
+        }
+
+        assertTrue(colors.size() > 100);
     }
 
     private static Battle oneHitBattle() {

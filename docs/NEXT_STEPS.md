@@ -35,7 +35,7 @@ stays outside `domain`, and fails softly when a machine has no audio line.
 - Separate immutable species/move definitions from mutable owned-creature state.
 - Add stable IDs before saves or external files reference content.
 - Add level, experience, stat growth, and explicit progression events.
-- Award a small deterministic reward after Scout Mira as the next playable slice.
+- Award a small deterministic reward after Singularity as the next playable slice.
 
 ### 5. External content and saves
 
@@ -53,5 +53,5 @@ stays outside `domain`, and fails softly when a machine has no audio line.
 
 - Render elemental attack flashes and small screen shake from `BattleEvent` data.
 - Add one talkable NPC and one treasure tile before adding another map.
-- Give Scout Mira a rematch with a changed party after the first victory.
+- Give Singularity a rematch with changed moves after the first victory.
 - Crossfade separate exploration and battle music once the audio placeholders settle.

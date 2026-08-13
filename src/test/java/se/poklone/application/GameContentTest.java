@@ -19,4 +19,13 @@ class GameContentTest {
         assertEquals(40, first.opponentActiveCreature().currentHealth());
         assertEquals(50, second.opponentActiveCreature().currentHealth());
     }
+
+    @Test
+    void defaultOpponentIsTheSingularityEncounter() {
+        Battle battle = GameContent.createBattle(new Random(1));
+
+        assertEquals("Wandering Singularity", battle.opponent().name());
+        assertEquals(1, battle.opponent().party().size());
+        assertEquals(GameContent.SINGULARITY_NAME, battle.opponentActiveCreature().name());
+    }
 }
