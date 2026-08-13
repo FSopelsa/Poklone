@@ -16,7 +16,7 @@ import java.util.random.RandomGenerator;
 
 public final class GameSession {
 
-    private final Trainer player;
+    private Trainer player;
     private final WorldMap world;
     private final Position startPosition;
     private final RandomGenerator random;
@@ -115,7 +115,13 @@ public final class GameSession {
         }
 
         boolean playerWon = activeBattle.status() == BattleStatus.PLAYER_WON;
-        if (playerWon) {
+        boolean creatureCaught = activeBattle.status() == BattleStatus.CREATURE_CAUGHT;
+        if (creatureCaught) {
+            Creature caught = activeBattle.caughtCreature();
+            player = player.withCreature(caught);
+            encounterCleared = true;
+            worldMessage = caught.name() + " joined your party. Everyone was restored.";
+        } else if (playerWon) {
             encounterCleared = true;
             worldMessage = "Singularity defeated. Your party was restored.";
         } else {

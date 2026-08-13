@@ -3,6 +3,7 @@ package se.poklone.application;
 import org.junit.jupiter.api.Test;
 import se.poklone.domain.Battle;
 import se.poklone.domain.BattleStatus;
+import se.poklone.domain.CatchChoice;
 import se.poklone.domain.Creature;
 import se.poklone.domain.Direction;
 import se.poklone.domain.ElementType;
@@ -15,6 +16,7 @@ import se.poklone.domain.WorldMoveResult;
 
 import java.util.List;
 import java.util.Random;
+import java.util.random.RandomGenerator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -76,6 +78,33 @@ class GameSessionTest {
     }
 
     @Test
+    void caughtCreatureJoinsPersistentPartyWhenReturningToWorld() {
+        Creature starter = new Creature(
+                "Sprig",
+                ElementType.GRASS,
+                30,
+                new Stats(10, 10, 10),
+                List.of(new Move("Tap", ElementType.NORMAL, 1))
+        );
+        GameSession session = new GameSession(
+                new Trainer("Player", starter),
+                new WorldMap(List.of("#####", "#.E.#", "#####")),
+                new Position(1, 1),
+                new FixedRandom()
+        );
+        session.move(Direction.RIGHT);
+
+        session.battle().takeTurn(new CatchChoice());
+        session.returnToWorld();
+
+        assertEquals(2, session.player().party().size());
+        assertEquals(GameContent.SINGULARITY_NAME, session.player().party().get(1).name());
+        assertEquals(50, session.player().party().get(1).currentHealth());
+        assertTrue(session.encounterCleared());
+        assertTrue(session.worldMessage().contains("joined your party"));
+    }
+
+    @Test
     void defeatRestoresPartyAndReturnsPlayerToEntrance() {
         Move tap = new Move("Tap", ElementType.NORMAL, 1);
         Creature fragile = new Creature(
@@ -118,5 +147,22 @@ class GameSessionTest {
                 new Position(1, 1),
                 new Random(1)
         );
+    }
+
+    private static final class FixedRandom implements RandomGenerator {
+        @Override
+        public long nextLong() {
+            return 0;
+        }
+
+        @Override
+        public double nextDouble() {
+            return 0.0;
+        }
+
+        @Override
+        public int nextInt(int bound) {
+            return 0;
+        }
     }
 }

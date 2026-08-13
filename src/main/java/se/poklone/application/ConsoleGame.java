@@ -4,6 +4,8 @@ import se.poklone.domain.AttackResult;
 import se.poklone.domain.Battle;
 import se.poklone.domain.BattleEvent;
 import se.poklone.domain.BattleStatus;
+import se.poklone.domain.CatchChoice;
+import se.poklone.domain.CatchResult;
 import se.poklone.domain.Creature;
 import se.poklone.domain.Move;
 import se.poklone.domain.MoveChoice;
@@ -133,6 +135,7 @@ public final class ConsoleGame {
                 );
             }
             output.println("  s. Switch creature");
+            output.println("  c. Catch creature");
             output.print("> ");
 
             if (!input.hasNextLine()) {
@@ -147,6 +150,9 @@ public final class ConsoleGame {
                 Integer partyIndex = askForPartyMember(battle, false);
                 return partyIndex == null ? null : new SwitchChoice(partyIndex);
             }
+            if (answer.equalsIgnoreCase("c")) {
+                return new CatchChoice();
+            }
 
             try {
                 int selectedIndex = Integer.parseInt(answer) - 1;
@@ -157,7 +163,7 @@ public final class ConsoleGame {
                 // The message below covers non-numeric and out-of-range input.
             }
 
-            output.println("Enter a move number, s to switch, or q to quit.");
+            output.println("Enter a move number, c to catch, s to switch, or q to quit.");
         }
     }
 
@@ -211,6 +217,8 @@ public final class ConsoleGame {
                 printAttack(attack);
             } else if (event instanceof SwitchResult switchResult) {
                 printSwitch(switchResult);
+            } else if (event instanceof CatchResult catchResult) {
+                printCatch(catchResult);
             }
         }
         output.println();
@@ -246,9 +254,22 @@ public final class ConsoleGame {
         );
     }
 
+    private void printCatch(CatchResult result) {
+        output.printf(
+                "You tried to catch %s (%d%% chance).%n",
+                result.creatureName(),
+                Math.round(result.chance() * 100)
+        );
+        output.println(result.caught()
+                ? result.creatureName() + " was caught!"
+                : result.creatureName() + " broke free!");
+    }
+
     private void printOutcome(BattleStatus status) {
         if (status == BattleStatus.PLAYER_WON) {
             output.println("You won the practice battle!");
+        } else if (status == BattleStatus.CREATURE_CAUGHT) {
+            output.println("The creature joined your party!");
         } else if (status == BattleStatus.OPPONENT_WON) {
             output.println("Your party fainted. Train and try again!");
         }

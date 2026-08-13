@@ -1,4 +1,4 @@
 package se.poklone.domain;
 
-public sealed interface TurnChoice permits MoveChoice, SwitchChoice {
+public sealed interface TurnChoice permits CatchChoice, MoveChoice, SwitchChoice {
 }

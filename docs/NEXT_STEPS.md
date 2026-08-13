@@ -15,7 +15,14 @@ accepts `MoveChoice` or `SwitchChoice`. Switching consumes a turn; a player
 with a fainted active creature must select a healthy reserve, while the
 opponent automatically selects its first healthy reserve.
 
-### 3. Session and one-room world
+### 3. Catching and party growth
+
+`Battle` also accepts `CatchChoice`. Catch chance rises from 15% at full health
+toward 90% near zero health. A failed attempt consumes a turn; a successful
+attempt ends the encounter, and `GameSession` adds the creature to its
+persistent player party when returning to the map.
+
+### 4. Session and one-room world
 
 `GameSession` owns the player party, map position, active phase, battle, and
 encounter completion. `WorldMap` handles walkability. Swing's `GamePanel`
@@ -30,20 +37,20 @@ stays outside `domain`, and fails softly when a machine has no audio line.
 
 ## Recommended next work
 
-### 4. Stable content identity and progression
+### 5. Stable content identity and progression
 
 - Separate immutable species/move definitions from mutable owned-creature state.
 - Add stable IDs before saves or external files reference content.
 - Add level, experience, stat growth, and explicit progression events.
 - Award a small deterministic reward after Singularity as the next playable slice.
 
-### 5. External content and saves
+### 6. External content and saves
 
 - Move definitions and encounters from `GameContent` into validated data.
 - Reject duplicate IDs, missing references, and invalid values at startup.
 - Save plain session state and stable IDs, never Swing components or live `Battle` objects.
 
-### 6. Expand exploration
+### 7. Expand exploration
 
 - Add map exits, interaction targets, and multiple encounter definitions.
 - Select a renderer only when animation, camera, or asset needs exceed Swing.

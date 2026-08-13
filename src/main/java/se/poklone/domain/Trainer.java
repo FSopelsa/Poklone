@@ -25,4 +25,11 @@ public record Trainer(String name, List<Creature> party) {
     public boolean isDefeated() {
         return party.stream().allMatch(Creature::isFainted);
     }
+
+    public Trainer withCreature(Creature creature) {
+        Objects.requireNonNull(creature, "Creature must not be null");
+        List<Creature> expandedParty = new java.util.ArrayList<>(party);
+        expandedParty.add(creature);
+        return new Trainer(name, expandedParty);
+    }
 }

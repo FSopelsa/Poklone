@@ -5,6 +5,8 @@ import se.poklone.domain.AttackResult;
 import se.poklone.domain.Battle;
 import se.poklone.domain.BattleEvent;
 import se.poklone.domain.BattleStatus;
+import se.poklone.domain.CatchChoice;
+import se.poklone.domain.CatchResult;
 import se.poklone.domain.Creature;
 import se.poklone.domain.ElementType;
 import se.poklone.domain.Move;
@@ -60,6 +62,7 @@ public final class BattlePanel extends JPanel {
     private final JTextArea battleLog = new JTextArea();
     private final JLabel statusLabel = new JLabel("", SwingConstants.CENTER);
     private final JButton restartButton = new JButton("Battle again");
+    private final JButton catchButton = new JButton("Catch creature");
     private final JButton soundButton = new JButton();
     private final List<JButton> moveButtons = new ArrayList<>();
     private final List<JButton> partyButtons = new ArrayList<>();
@@ -201,6 +204,10 @@ public final class BattlePanel extends JPanel {
         controls.add(movePanel);
         controls.add(Box.createVerticalStrut(8));
 
+        styleCatchButton();
+        controls.add(catchButton);
+        controls.add(Box.createVerticalStrut(8));
+
         JLabel partyLabel = new JLabel("PARTY - click to switch");
         partyLabel.setForeground(MUTED_TEXT);
         partyLabel.setFont(partyLabel.getFont().deriveFont(Font.BOLD, 10f));
@@ -238,6 +245,20 @@ public final class BattlePanel extends JPanel {
         restartButton.setFont(restartButton.getFont().deriveFont(Font.BOLD, 14f));
         restartButton.setFocusPainted(false);
         restartButton.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
+    }
+
+    private void styleCatchButton() {
+        catchButton.setName("catch-creature");
+        catchButton.setUI(new BasicButtonUI());
+        catchButton.setBackground(WARNING.darker());
+        catchButton.setForeground(Color.WHITE);
+        catchButton.setOpaque(true);
+        catchButton.setContentAreaFilled(true);
+        catchButton.setFocusPainted(false);
+        catchButton.setAlignmentX(LEFT_ALIGNMENT);
+        catchButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));
+        catchButton.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
+        catchButton.addActionListener(event -> playCatch());
     }
 
     private void startNewBattle() {
@@ -367,9 +388,21 @@ public final class BattlePanel extends JPanel {
         renderTurn(battle.takeTurn(new SwitchChoice(partyIndex)), SoundEffect.SWITCH);
     }
 
+    private void playCatch() {
+        if (battle.status() != BattleStatus.IN_PROGRESS || battle.playerNeedsReplacement()) {
+            return;
+        }
+
+        turnNumber++;
+        appendLine("");
+        appendLine("TURN %d", turnNumber);
+        renderTurn(battle.takeTurn(new CatchChoice()), SoundEffect.SWITCH);
+    }
+
     private void renderTurn(TurnResult turn, SoundEffect actionSound) {
         audio.play(switch (turn.status()) {
             case PLAYER_WON -> SoundEffect.VICTORY;
+            case CREATURE_CAUGHT -> SoundEffect.VICTORY;
             case OPPONENT_WON -> SoundEffect.DEFEAT;
             case IN_PROGRESS -> actionSound;
         });
@@ -378,6 +411,8 @@ public final class BattlePanel extends JPanel {
                 appendAttack(attack);
             } else if (event instanceof SwitchResult switchResult) {
                 appendSwitch(switchResult);
+            } else if (event instanceof CatchResult catchResult) {
+                appendCatch(catchResult);
             }
         }
 
@@ -407,6 +442,7 @@ public final class BattlePanel extends JPanel {
                 && battle.status() == BattleStatus.IN_PROGRESS
                 && !battle.playerNeedsReplacement();
         moveButtons.forEach(button -> button.setEnabled(canUseMove));
+        catchButton.setEnabled(canUseMove);
         for (int index = 0; index < partyButtons.size(); index++) {
             partyButtons.get(index).setEnabled(
                     battle.status() == BattleStatus.IN_PROGRESS
@@ -448,16 +484,30 @@ public final class BattlePanel extends JPanel {
         }
     }
 
+    private void appendCatch(CatchResult result) {
+        appendLine(
+                "You tried to catch %s — %d%% chance.",
+                result.creatureName(),
+                Math.round(result.chance() * 100)
+        );
+        appendLine(result.caught()
+                ? "%s was caught!".formatted(result.creatureName())
+                : "%s broke free!".formatted(result.creatureName()));
+    }
+
     private void finishBattle(BattleStatus status) {
         boolean playerWon = status == BattleStatus.PLAYER_WON;
-        String message = playerWon ? "Victory!" : "Defeated";
+        boolean creatureCaught = status == BattleStatus.CREATURE_CAUGHT;
+        String message = creatureCaught ? "Caught!" : playerWon ? "Victory!" : "Defeated";
 
         statusLabel.setText(message);
-        statusLabel.setForeground(playerWon ? ACCENT : DANGER);
+        statusLabel.setForeground(playerWon || creatureCaught ? ACCENT : DANGER);
         appendLine("");
-        appendLine(playerWon
-                ? "You won the practice battle!"
-                : "Your party fainted. Train and try again!");
+        appendLine(creatureCaught
+                ? "The creature will join your party when you return to the map!"
+                : playerWon
+                    ? "You won the practice battle!"
+                    : "Your party fainted. Train and try again!");
 
         updateActionState();
         restartButton.setVisible(true);

@@ -19,6 +19,8 @@ without replacing the battle or world model.
 - immutable trainer parties with active slots, voluntary switches, forced
   player replacement, and automatic opponent replacement;
 - ordered `BattleEvent` results consumed by console and Swing adapters.
+- health-scaled catch attempts: failure consumes the turn, while success ends
+  the encounter and exposes the caught creature through the battle result state.
 
 ### Exploration prototype
 
@@ -27,7 +29,7 @@ without replacing the battle or world model.
   encounter completion;
 - a one-room Swing view with keyboard/button movement and collision;
 - room -> battle -> room transition, party recovery, encounter clearing after
-  victory, and entrance reset after defeat.
+  victory or capture, persistent caught-party members, and entrance reset after defeat.
 - Singularity imported from a Codex pet v2 atlas and rendered on the existing
   encounter tile plus the existing battle creature card;
 - CC0 placeholder room music and event-driven sound effects behind a Swing-only

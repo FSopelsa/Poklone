@@ -83,6 +83,30 @@ class BattlePanelTest {
     }
 
     @Test
+    void catchButtonCatchesCreatureAndShowsResult() throws Exception {
+        AtomicReference<BattlePanel> panelReference = new AtomicReference<>();
+        RecordingAudioPlayer audio = new RecordingAudioPlayer();
+
+        SwingUtilities.invokeAndWait(() -> {
+            BattlePanel panel = new BattlePanel(
+                    BattlePanelTest::certainCatchBattle,
+                    "Return to map",
+                    () -> { },
+                    audio
+            );
+            panelReference.set(panel);
+            namedComponent(panel, "catch-creature", JButton.class).doClick();
+        });
+
+        JLabel status = namedComponent(panelReference.get(), "battle-status", JLabel.class);
+        JTextArea log = namedComponent(panelReference.get(), "battle-log", JTextArea.class);
+
+        assertEquals("Caught!", status.getText());
+        assertTrue(log.getText().contains("Drop was caught!"));
+        assertEquals(List.of(SoundEffect.VICTORY), audio.effects());
+    }
+
+    @Test
     void singularityOpponentRendersItsImportedArtwork() throws Exception {
         AtomicReference<BattlePanel> panelReference = new AtomicReference<>();
 
@@ -168,6 +192,27 @@ class BattlePanelTest {
                 new Trainer("Player", List.of(first, reserve)),
                 new Trainer("Opponent", opponent),
                 new Random(1)
+        );
+    }
+
+    private static Battle certainCatchBattle() {
+        Move tap = new Move("Tap", ElementType.NORMAL, 1);
+        Random certainCatch = new Random(1) {
+            @Override
+            public double nextDouble() {
+                return 0.0;
+            }
+        };
+        return new Battle(
+                new Trainer("Player", new Creature(
+                        "Sprig", ElementType.GRASS, 20,
+                        new Stats(10, 10, 10), List.of(tap)
+                )),
+                new Trainer("Opponent", new Creature(
+                        "Drop", ElementType.WATER, 20,
+                        new Stats(10, 10, 10), List.of(tap)
+                )),
+                certainCatch
         );
     }
 

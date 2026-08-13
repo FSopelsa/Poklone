@@ -1,4 +1,4 @@
 package se.poklone.domain;
 
-public sealed interface BattleEvent permits AttackResult, SwitchResult {
+public sealed interface BattleEvent permits AttackResult, CatchResult, SwitchResult {
 }

@@ -12,6 +12,7 @@ public final class Battle {
     private final RandomGenerator random;
     private int playerActiveIndex;
     private int opponentActiveIndex;
+    private Creature caughtCreature;
 
     public Battle(Trainer player, Trainer opponent, RandomGenerator random) {
         this.player = Objects.requireNonNull(player, "Player must not be null");
@@ -44,6 +45,9 @@ public final class Battle {
     }
 
     public BattleStatus status() {
+        if (caughtCreature != null) {
+            return BattleStatus.CREATURE_CAUGHT;
+        }
         if (opponent.isDefeated()) {
             return BattleStatus.PLAYER_WON;
         }
@@ -64,6 +68,13 @@ public final class Battle {
                 && !player.party().get(partyIndex).isFainted();
     }
 
+    public Creature caughtCreature() {
+        if (caughtCreature == null) {
+            throw new IllegalStateException("No creature was caught in this battle");
+        }
+        return caughtCreature;
+    }
+
     public TurnResult takeTurn(Move playerMove) {
         return takeTurn(new MoveChoice(playerMove));
     }
@@ -73,6 +84,7 @@ public final class Battle {
         Objects.requireNonNull(playerChoice, "Turn choice must not be null");
 
         return switch (playerChoice) {
+            case CatchChoice ignored -> takeCatchTurn();
             case MoveChoice moveChoice -> takeMoveTurn(moveChoice.move());
             case SwitchChoice switchChoice -> takeSwitchTurn(switchChoice.partyIndex());
         };
@@ -148,6 +160,34 @@ public final class Battle {
                 chooseOpponentMove(opponentCreature),
                 playerActiveCreature()
         ));
+
+        return new TurnResult(events, status());
+    }
+
+    private TurnResult takeCatchTurn() {
+        Creature target = opponentActiveCreature();
+        double chance = CatchRules.chanceFor(target);
+        double roll = random.nextDouble();
+        boolean caught = roll < chance;
+        List<BattleEvent> events = new ArrayList<>();
+        events.add(new CatchResult(
+                target.name(),
+                target.currentHealth(),
+                target.maxHealth(),
+                chance,
+                roll,
+                caught
+        ));
+
+        if (caught) {
+            caughtCreature = target;
+        } else {
+            events.add(resolveAttack(
+                    target,
+                    chooseOpponentMove(target),
+                    playerActiveCreature()
+            ));
+        }
 
         return new TurnResult(events, status());
     }

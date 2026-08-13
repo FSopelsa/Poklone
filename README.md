@@ -2,8 +2,8 @@
 
 Poklone is an original creature-battling game and Java/OOP learning project.
 The current desktop prototype has a small practice room: move through a tile
-map, collide with walls, find the animated Singularity encounter, battle it
-with a two-creature party, then return to the room. A terminal battle adapter
+map, collide with walls, find the animated Singularity encounter, battle or
+catch it with a two-creature party, then return to the room. A terminal battle adapter
 remains available for debugging and accessibility.
 
 The project is inspired by the creature-battling genre, but it does not use
@@ -18,12 +18,14 @@ Pokemon characters, names, world-building, or assets.
 - Quiet looping room music plus movement, collision, encounter, battle, and outcome sounds
 - Shared `Sound: on/off` control; missing audio devices degrade without stopping the game
 - Swing and terminal battles with party selection and voluntary switching
+- Catch attempts in both adapters; lower-health creatures are easier to catch
+- Caught creatures join the persistent player party after returning to the map
 - Forced player replacement and automatic opponent replacement after fainting
 - `GameSession` owns the player's persistent party, world position, and
   exploration/battle transitions
 - Attack, defence, speed, elemental effectiveness, and speed-based turn order
 - Deterministic `--demo` mode for smoke testing
-- 40 passing JUnit tests across domain, application, console, assets, and Swing layers
+- 46 passing JUnit tests across domain, application, console, assets, and Swing layers
 
 ## Gameplay loop
 
@@ -32,9 +34,13 @@ flowchart TD
     A[Explore practice room] --> B{Walk onto Singularity's tile?}
     B -- No --> A
     B -- Yes --> C[Start party battle]
-    C --> D[Choose move or switch]
+    C --> D[Choose move, switch, or catch]
     D --> E[Resolve ordered battle events]
-    E --> F{Active creature fainted?}
+    E --> I{Creature caught?}
+    I -- Yes --> J[Add creature to player party]
+    J --> H
+    I -- No --> F
+    F{Active creature fainted?}
     F -- Reserves remain --> G[Choose or auto-select replacement]
     G --> D
     F -- Party defeated --> H[Return to room]
@@ -45,6 +51,10 @@ flowchart TD
 Damage is `max(1, round(power * attack / defence * effectiveness))`. Fire,
 water, and grass form a 1.5/0.75 effectiveness triangle; normal and matching
 types are neutral. Faster creatures attack first and the player wins speed ties.
+
+Catch chance is 15% at full health and rises linearly toward 90% as health
+approaches zero. A failed catch consumes the player's turn and lets the
+opponent attack; a successful catch ends the encounter.
 
 ## Architecture
 
@@ -140,6 +150,6 @@ order and [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) for milestone decisions
 ## Verification snapshot
 
 ```text
-Tests                 -> 40 passed, 0 failed against the Java 21 release target
+Tests                 -> 46 passed, 0 failed against the Java 21 release target
 .\run.cmd --demo      -> completes with "You won the practice battle!"
 ```
