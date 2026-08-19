@@ -25,7 +25,7 @@ public final class WorldMap {
         }
         for (String row : rows) {
             for (int column = 0; column < row.length(); column++) {
-                tileFor(row.charAt(column));
+                validateTile(row.charAt(column));
             }
         }
 
@@ -57,6 +57,13 @@ public final class WorldMap {
             throw new IllegalArgumentException("Position is outside the world map");
         }
         return tileFor(rows.get(position.y()).charAt(position.x()));
+    }
+
+    private static void validateTile(char symbol) {
+        switch (symbol) {
+            case '.', '#', 'E' -> { }
+            default -> throw new IllegalArgumentException("Unknown world tile: " + symbol);
+        }
     }
 
     private static WorldTile tileFor(char symbol) {

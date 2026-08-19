@@ -163,7 +163,7 @@ class BattleTest {
     @Test
     void moveMustBelongToPlayersCreature() {
         Move knownMove = new Move("Tap", ElementType.NORMAL, 5);
-        Battle battle = battleWith(knownMove, 30, 30);
+        Battle battle = battleWith(knownMove, 30);
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -176,7 +176,7 @@ class BattleTest {
     @Test
     void finishedBattleRejectsAnotherTurn() {
         Move finishingMove = new Move("Finish", ElementType.NORMAL, 30);
-        Battle battle = battleWith(finishingMove, 30, 10);
+        Battle battle = battleWith(finishingMove, 10);
         battle.takeTurn(finishingMove);
 
         IllegalStateException exception = assertThrows(
@@ -288,11 +288,11 @@ class BattleTest {
         assertEquals("Stone", battle.opponentActiveCreature().name());
     }
 
-    private static Battle battleWith(Move playerMove, int playerHealth, int opponentHealth) {
+    private static Battle battleWith(Move playerMove, int opponentHealth) {
         Creature playerCreature = creature(
                 "Sprig",
                 ElementType.GRASS,
-                playerHealth,
+                30,
                 new Stats(10, 10, 10),
                 playerMove
         );
