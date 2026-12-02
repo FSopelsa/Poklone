@@ -1,0 +1,23 @@
+{
+  "reportRevision": "1a6d0d3e038e50db03e61ccce61748f24b0df8bf",
+  "problems": [
+    {
+      "startLine": 21,
+      "startColumn": 17,
+      "path": "src/main/java/se/poklone/domain/ElementType.java",
+      "message": "Switch label 'NORMAL' is unreachable",
+      "qodanaSeverity": "HIGH",
+      "inspectionId": "DataFlowIssue",
+      "baselineState": "NEW"
+    },
+    {
+      "startLine": 27,
+      "startColumn": 16,
+      "path": "src/main/java/se/poklone/domain/WorldMap.java",
+      "message": "Result of 'WorldMap.tileFor()' is ignored",
+      "qodanaSeverity": "HIGH",
+      "inspectionId": "IgnoreResultOfCall",
+      "baselineState": "NEW"
+    }
+  ]
+}

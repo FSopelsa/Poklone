@@ -1,0 +1,674 @@
+{
+  "$schema": "https://raw.githubusercontent.com/schemastore/schemastore/master/src/schemas/json/sarif-2.1.0-rtm.5.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "IntelliJ IDEA",
+          "version": "262.9437.185",
+          "informationUri": "https://www.jetbrains.com?utm_source=product&utm_medium=link&utm_campaign=IU&utm_content=2026.2",
+          "rules": [
+            {
+              "id": "SameParameterValue",
+              "name": "Method parameter always has the same value"
+            },
+            {
+              "id": "DataFlowIssue",
+              "name": "Nullability and data flow problems"
+            },
+            {
+              "id": "GrazieInspection",
+              "name": "Grammar"
+            },
+            {
+              "id": "SpellCheckingInspection",
+              "name": "Spelling"
+            },
+            {
+              "id": "GrazieStyle",
+              "name": "Style"
+            }
+          ],
+          "language": "en-US",
+          "contents": [
+            "localizedData",
+            "nonLocalizedData"
+          ],
+          "isComprehensive": false
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "workingDirectory": {
+            "uri": "file:///C:/Users/Felix/IdeaProjects/Poklone/"
+          }
+        }
+      ],
+      "language": "en-US",
+      "results": [
+        {
+          "ruleId": "SameParameterValue",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Value of parameter 'playerHealth' is always '30'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/test/java/se/poklone/domain/BattleTest.java"
+                },
+                "region": {
+                  "startLine": 291,
+                  "startColumn": 59,
+                  "endLine": 291,
+                  "endColumn": 71,
+                  "charOffset": 10495,
+                  "charLength": 12,
+                  "snippet": {
+                    "text": "playerHealth"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DataFlowIssue",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Switch label 'NORMAL' is unreachable"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/domain/ElementType.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 18,
+                  "endLine": 22,
+                  "endColumn": 24,
+                  "charOffset": 593,
+                  "charLength": 6,
+                  "snippet": {
+                    "text": "NORMAL"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DataFlowIssue",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Immutable object is modified"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/test/java/se/poklone/domain/CreatureTest.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 40,
+                  "endLine": 47,
+                  "endColumn": 43,
+                  "charOffset": 1320,
+                  "charLength": 3,
+                  "snippet": {
+                    "text": "add"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GrazieInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Use 'nor' with neither."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/README.md"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 3,
+                  "endLine": 79,
+                  "endColumn": 63,
+                  "charOffset": 3262,
+                  "charLength": 132,
+                  "snippet": {
+                    "text": "`ui.swing.GamePanel` switches between `WorldPanel` and `BattlePanel`.\n  Neither UI class decides battle outcomes or collision rules."
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GrazieInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Did you mean 'to exceed'?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/docs/NEXT_STEPS.md"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 3,
+                  "endLine": 56,
+                  "endColumn": 78,
+                  "charOffset": 2263,
+                  "charLength": 75,
+                  "snippet": {
+                    "text": "Select a renderer only when animation, camera, or asset needs exceed Swing."
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GrazieInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "This word usually has diacritics"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/README.md"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 1,
+                  "endLine": 10,
+                  "endColumn": 54,
+                  "charOffset": 380,
+                  "charLength": 129,
+                  "snippet": {
+                    "text": "The project is inspired by the creature-battling genre, but it does not use\nPokemon characters, names, world-building, or assets."
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/README.md"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 7,
+                  "endColumn": 51,
+                  "charOffset": 11,
+                  "charLength": 367,
+                  "snippet": {
+                    "text": "Poklone is an original creature-battling game and Java/OOP learning project.\nThe current desktop prototype has a small practice room: move through a tile\nmap, collide with walls, find the animated Singularity encounter, battle or\ncatch it with a two-creature party, then return to the room. A terminal battle adapter\nremains available for debugging and accessibility."
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/AGENTS.md"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 2,
+                  "endLine": 1,
+                  "endColumn": 22,
+                  "charOffset": 1,
+                  "charLength": 20,
+                  "snippet": {
+                    "text": " Poklone agent guide"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Testling'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/test/java/se/poklone/domain/CreatureTest.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 17,
+                  "endLine": 35,
+                  "endColumn": 27,
+                  "charOffset": 979,
+                  "charLength": 10,
+                  "snippet": {
+                    "text": "\"Testling\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/docs/NEXT_STEPS.md"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 2,
+                  "endLine": 1,
+                  "endColumn": 21,
+                  "charOffset": 1,
+                  "charLength": 19,
+                  "snippet": {
+                    "text": " Poklone next steps"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Testling'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/test/java/se/poklone/domain/CreatureTest.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 17,
+                  "endLine": 17,
+                  "endColumn": 27,
+                  "charOffset": 435,
+                  "charLength": 10,
+                  "snippet": {
+                    "text": "\"Testling\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/application/ConsoleGame.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 24,
+                  "endLine": 99,
+                  "endColumn": 64,
+                  "charOffset": 3517,
+                  "charLength": 40,
+                  "snippet": {
+                    "text": "\"=== Poklone: First Practice Battle ===\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Embercub'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/application/GameContent.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 17,
+                  "endLine": 48,
+                  "endColumn": 27,
+                  "charOffset": 1500,
+                  "charLength": 10,
+                  "snippet": {
+                    "text": "\"Embercub\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'mossling'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/application/GameContent.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 18,
+                  "endLine": 36,
+                  "endColumn": 26,
+                  "charOffset": 1035,
+                  "charLength": 8,
+                  "snippet": {
+                    "text": "mossling"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Mossling'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/application/GameContent.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 17,
+                  "endLine": 37,
+                  "endColumn": 27,
+                  "charOffset": 1076,
+                  "charLength": 10,
+                  "snippet": {
+                    "text": "\"Mossling\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/application/ConsoleGame.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 24,
+                  "endLine": 73,
+                  "endColumn": 66,
+                  "charOffset": 2443,
+                  "charLength": 42,
+                  "snippet": {
+                    "text": "\"Running automated Poklone battle demo...\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/test/java/se/poklone/application/ConsoleGameTest.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 36,
+                  "endLine": 31,
+                  "endColumn": 75,
+                  "charOffset": 977,
+                  "charLength": 39,
+                  "snippet": {
+                    "text": "\"Running automated Poklone battle demo\""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/AGENTS.md"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 3,
+                  "endLine": 5,
+                  "endColumn": 190,
+                  "charOffset": 52,
+                  "charLength": 187,
+                  "snippet": {
+                    "text": "Poklone is a Java 21/Maven learning project and original creature battler. Read `README.md` and `docs/PROJECT_PLAN.md` before roadmap-scale changes; `Plan.md` is historical brainstorming."
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'Poklone'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/README.md"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 2,
+                  "endLine": 1,
+                  "endColumn": 10,
+                  "charOffset": 1,
+                  "charLength": 8,
+                  "snippet": {
+                    "text": " Poklone"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SpellCheckingInspection",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "Typo: In word 'embercub'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/src/main/java/se/poklone/application/GameContent.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 18,
+                  "endLine": 47,
+                  "endColumn": 26,
+                  "charOffset": 1459,
+                  "charLength": 8,
+                  "snippet": {
+                    "text": "embercub"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GrazieStyle",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "American English uses 'defense'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/README.md"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 3,
+                  "endLine": 26,
+                  "endColumn": 78,
+                  "charOffset": 1419,
+                  "charLength": 75,
+                  "snippet": {
+                    "text": "Attack, defence, speed, elemental effectiveness, and speed-based turn order"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GrazieStyle",
+          "kind": "fail",
+          "level": "note",
+          "message": {
+            "text": "American English uses 'defense'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "..\\ile://C:/Users/Felix/IdeaProjects/Poklone/docs/NEXT_STEPS.md"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "endLine": 9,
+                  "endColumn": 66,
+                  "charOffset": 76,
+                  "charLength": 223,
+                  "snippet": {
+                    "text": "`Stats` models attack, defence, and speed. `Battle` resolves faster creatures\nfirst, gives ties to the player, stops a fainted creature from acting, and uses\n`max(1, round(power * attack / defence * effectiveness))` damage."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "newlineSequences": [
+        "\r\n",
+        "\n"
+      ]
+    }
+  ]
+}
